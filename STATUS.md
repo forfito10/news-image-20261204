@@ -52,3 +52,37 @@
   self-contradictory; footer guards date discipline. Weakness vs top
   rivals (per 3 Dec mock-judge): generic pictograms vs illustrated
   scenes/maps — same limitation, accepted; free entry.
+
+## Check (5 Dec ~18:12 WIB, kit check on commit 343e5a4 + bundle 66ff68b9)
+- **14 passed, 1 failed, 6 skipped, 3 checked at submission.**
+- PASS: competition_open, snapshot, license_osi, entrypoint,
+  repo_created_after_open, transcripts_present (4 sessions),
+  transcripts_recorded, thinking_wellformed, thinking_in_window,
+  thinking_reproduces (321/431 authored = 74.4%, main.py 56 authored),
+  thinking_turns (64), thinking_revised, transcripts_run_record,
+  thinking_own_work (0 lines from another entry/downloads).
+- thinking_fresh: skip/note only — 1 credited line from session
+  8a465dad lacks the anchor line; not a rejection.
+- **FAIL: thinking_priced — 0 usage rows attached.** Per kit RULES a
+  Muse subagent cannot attach its own rows: they are written only once
+  its run completes. NOT submitted by this subagent — submitting this
+  bundle would be rejected on thinking_priced and burn quota.
+
+## Handoff to parent (submit before 6 Dec 07:00 WIB)
+- Repo: https://github.com/forfito10/news-image-20261204
+- Commit: 343e5a4548ad3f0423dbf96d3806c4bfce138fcd (main)
+- Bundle (0 usage rows): ~/workspace/makefun/news-image-20261204-bundle.tar.gz
+  sha256 66ff68b9f497237bbc6a43076a44ecf276f5e2316ebc81b96e5f9dfb59568c3b
+- Subagent agent_id (this session): f87fefce-a3d5-49ff-8407-8d6dcb4518e9
+- Other agent_ids in the bundle: fb1cd868-b7fb-4474-bd33-1784db68876f
+  (parent), 8a465dad-bbaa-4de4-b5e5-0b3adaea1be6,
+  3b4df3f2-3621-4219-9465-d81c902527bb
+- Parent steps: (1) run the muse.db SELECT from the check fix with all
+  four agent_ids, write rows to a file unchanged (one JSON object per
+  line); (2) re-bundle with --muse-usage <file> added (same flags as
+  before: --mcp none --provider meta --effort default, same --redact
+  terms); (3) re-run `makefun check` — expect thinking_priced PASS;
+  (4) submit:
+  `node cli/makefun.mjs submit --competition news-image-20261204 --source <repo-dir> --commit 343e5a4548ad3f0423dbf96d3806c4bfce138fcd --keypair ~/.makefun/keypairs/https_make.fun.json --bundle <new-bundle> --title "World news, 4 December 2026" --json`
+  (run from inside the kit dir). Then `makefun status --submission <id>`
+  for the dev grade (~72 s median) and provisional rate.
